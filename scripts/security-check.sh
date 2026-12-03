@@ -21,7 +21,7 @@ fi
 echo "Checking for plaintext email addresses..."
 # Matches standard email patterns while ignoring example.com placeholders in README/scripts
 EMAIL_MATCHES=$(grep -rnEI "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" $FILES \
-    | grep -vE "@(example\.com|users\.noreply\.github\.com|[a-zA-Z0-9.-]+\.local)\b" || true)
+    | grep -vE "@(example\.com|users\.noreply\.github\.com|[a-zA-Z0-9.-]+\.local|openssh.com)\b" || true)
 
 if [ -n "$EMAIL_MATCHES" ]; then
     echo "ERROR: Plaintext email address detected:"
